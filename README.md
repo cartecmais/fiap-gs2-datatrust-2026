@@ -45,13 +45,17 @@ Os notebooks descrevem padrões e limitações das bases:
 
 ### 4. Modelo de previsão
 
-- [`regressao.ipynb`](src/models/regressao.ipynb) — notebook de previsão mensal de internações por UF, com comparação de modelos, validação temporal e métricas.
+- [`regressao.ipynb`](src/models/regressao.ipynb) — notebook de previsão mensal de internações por UF. Separa a leitura explícita dos ciclos sazonais da modelagem, compara a **Ridge Proporcional com Referência Sazonal** contra a Ridge original, árvores (`Random Forest`, `Gradient Boosting`) e três referências (`lag_1`, `lag_12` e Referência Sazonal Explícita), além de trazer diagnóstico completo por calendário mensal e para as 27 UFs (incluindo estados de maior erro e maior oscilação).
 
 ### 5. Dashboard
 
-- [`app.py`](app/app.py) — interface Streamlit com 4 abas temáticas (**Previsão**, **Clima & INMET**, **Municípios & Território** e **Panorama Macro**), suporte a visão nacional consolidada e identidade visual (`app/assets/logo_fluxsus.png`).
-- [`previsao.py`](app/previsao.py) — preparação dos dados e comparação preditiva entre o Modelo com Clima (INMET) e o Baseline Inercial.
+- [`app.py`](app/app.py) — interface Streamlit com 4 abas temáticas (**Previsão**, **Clima & INMET**, **Municípios & Território** e **Panorama Macro**), suporte a visão nacional consolidada, comparação com a Referência Sazonal Explícita, gráfico de erro por calendário mensal, ranking de UFs por erro e identidade visual (`app/assets/logo_fluxsus.png`).
+- [`previsao.py`](app/previsao.py) — preparação dos dados sem vazamento no holdout, comparação preditiva (Modelo com Clima INMET, Baseline Inercial e Referência Sazonal Explícita) e diagnóstico por UF e mês.
 - [`insights.py`](app/insights.py) — cálculos analíticos, correlações climáticas dessazonalizadas e estatísticas territoriais.
+
+### 6. Verificação automatizada
+
+- [`verificar_camadas.py`](tests/verificar_camadas.py) — suíte de verificação por camadas (dados sem vazamento, critérios do notebook, `AppTest` do Streamlit, integridade/higiene pública e prontidão Git).
 
 ## Tecnologias
 
@@ -85,16 +89,16 @@ py -m venv venv
 Com o ambiente preparado, rode na raiz do repositório:
 
 ```bash
-venv/bin/streamlit run app/app.py
+venv/bin/python -m streamlit run app/app.py
 ```
 
 No Windows PowerShell:
 
 ```powershell
-.\venv\Scripts\streamlit.exe run app/app.py
+.\venv\Scripts\python.exe -m streamlit run app/app.py
 ```
 
-Depois que o servidor iniciar, abra [http://localhost:8501](http://localhost:8501). O link abre o dashboard quando o Streamlit já está rodando; ele não inicia o servidor por conta própria.
+Usar `python -m streamlit` evita problemas quando a pasta do projeto é renomeada e o executável do Streamlit ainda aponta para o caminho antigo. Depois que o servidor iniciar, abra [http://localhost:8501](http://localhost:8501). O link abre o dashboard quando o Streamlit já está rodando; ele não inicia o servidor por conta própria.
 
 ## Regenerar os dados tratados
 

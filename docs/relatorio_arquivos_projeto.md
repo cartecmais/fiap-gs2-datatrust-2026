@@ -27,7 +27,7 @@ O projeto parte de séries históricas agregadas de internações do SIH/DATASUS
 
 **Pasta:** `docs/`.
 
-- [`contexto.md`](contexto.md) — descreve a proposta FluxSUS, público, problema, solução, arquitetura e cuidados éticos. A seção “Parte 2: Pipeline” ainda está pendente.
+- [`contexto.md`](contexto.md) — descreve a proposta FluxSUS, público, problema, solução, arquitetura, cuidados éticos e a "Parte 2: Pipeline" implementada.
 - [`requisitos_entrega.md`](requisitos_entrega.md) — enunciado e critérios para a proposta em PDF, vídeo pitch e entrega técnica de Machine Learning.
 - [`relatorio_arquivos_projeto.md`](relatorio_arquivos_projeto.md) — este inventário, organizado pelo fluxo de desenvolvimento.
 
@@ -69,15 +69,21 @@ Nos CSVs originais, `-` e campos vazios são convertidos em zero pelo tratamento
 
 **Pasta:** `src/models/`.
 
-- [`regressao.ipynb`](../src/models/regressao.ipynb) — notebook de previsão mensal de internações por UF. Cria preditoras temporais, faz divisão cronológica treino/holdout, compara baselines e modelos supervisionados, calcula métricas, valida no treino e apresenta gráficos e análise. É a referência metodológica do modelo usado no app.
+- [`regressao.ipynb`](../src/models/regressao.ipynb) — notebook de previsão mensal de internações por UF. Separa a leitura explícita dos ciclos sazonais da modelagem, aplica divisão cronológica treino/holdout (com sensibilidade até jun/2026), compara Ridge Proporcional, Ridge original, Random Forest, Gradient Boosting e três referências (`lag_1`, `lag_12` e Referência Sazonal Explícita), além de apresentar análise de erro por calendário mensal e para todas as 27 UFs.
 
 ## 8. Aplicação para visualização
 
 **Pasta:** `app/`.
 
-- [`app.py`](../app/app.py) — interface Streamlit organizada em 4 abas (**Previsão**, **Clima & INMET**, **Municípios & Território** e **Panorama Macro**), com opção de visão consolidada nacional (`Brasil - Todos os estados`), cartões padronizados e logo institucional (`app/assets/logo_fluxsus.png`).
-- [`previsao.py`](../app/previsao.py) — carrega os dados por UF e do INMET, constrói as interações climáticas ponderadas pela escala hospitalar, treina o Ridge (com clima vs. baseline inercial) e gera projeções recursivas.
+- [`app.py`](../app/app.py) — interface Streamlit organizada em 4 abas (**Previsão**, **Clima & INMET**, **Municípios & Território** e **Panorama Macro**), com visão consolidada nacional (`Brasil - Todos os estados`), curva da Referência Sazonal Explícita, gráfico de erro por calendário mensal, ranking das UFs por erro e logo institucional (`app/assets/logo_fluxsus.png`).
+- [`previsao.py`](../app/previsao.py) — carrega os dados por UF e do INMET, evita vazamento no cálculo de normais e fatores sazonais do backtest, treina o Ridge (com clima vs. baseline inercial) e calcula o diagnóstico por UF e por mês no holdout.
 - [`insights.py`](../app/insights.py) — funções analíticas: correlações climáticas dessazonalizadas, perfil climatológico, totais, sazonalidade, crescimento e estatísticas municipais.
+
+## 9. Verificação automatizada
+
+**Pasta:** `tests/`.
+
+- [`verificar_camadas.py`](../tests/verificar_camadas.py) — suíte de verificação por camadas que audita integridade e ausência de vazamento nos dados, critérios do notebook executado, execução das abas do Streamlit via `AppTest`, integridade de encoding/sintaxe/higiene pública e prontidão Git.
 
 O app usa internações hospitalares do SIH cruzadas com dados meteorológicos do INMET como aproximação da pressão sobre o sistema. Bases demográficas do IBGE e dados operacionais em tempo real de UPA/UBS permanecem como evolução futura.
 
@@ -110,7 +116,7 @@ Organizadas pelas etapas descritas acima:
 Na raiz do repositório:
 
 ```bash
-venv/bin/streamlit run app/app.py
+venv/bin/python -m streamlit run app/app.py
 ```
 
 Para regenerar os CSVs processados:
