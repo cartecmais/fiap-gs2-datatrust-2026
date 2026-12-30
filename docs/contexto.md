@@ -60,4 +60,5 @@ Organize os slides do template (`GS_2026_2_-_2TSCO_template.pptx`) seguindo a l�
 
 ### 3. Visualização e Suporte à Decisão (`app/`)
 - **Dashboard Streamlit (`app/app.py`):** Organizado em 4 abas temáticas (`📈 Previsão`, `🌡️ Clima & INMET`, `🗺️ Municípios & Território` e `💡 Panorama Macro`), com suporte à visão nacional consolidada (`Brasil - Todos os estados`) e filtro temporal integrado.
+- **Acesso online publicado:** disponível diretamente no Streamlit Community Cloud em [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/) para consulta aberta ao painel gestor.
 

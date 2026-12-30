@@ -6,6 +6,7 @@
 - **Trabalho:** Global Solution 2026/2 · FIAP · turma 2TSCO · tema **CitizenTech** (Data Science + inovação para resolver um problema real do cidadão).
 - **Área:** dados de saúde pública no Brasil (DATASUS).
 - **Projeto:** **FluxSUS** · Grupo: **A definir** · Aluno responsável: **A definir** · Prazo: **A definir**.
+- **Dashboard online:** [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/) (Streamlit Community Cloud).
 - **3 entregas:** (1) proposta executiva em PDF, (2) vídeo pitch ≤ 5 min, (3) entrega técnica de Machine Learning (.zip).
 
 ## 2. Fonte de verdade
@@ -120,6 +121,7 @@ requirements.txt           versões instaladas no venv
 - **2026-11-17** — Após renomear a pasta do projeto, `venv/bin/streamlit` continuou com shebang apontando para o caminho antigo; `venv/bin/python -m streamlit run app/app.py` iniciou o dashboard normalmente. README atualizado para usar `python -m streamlit`, inclusive no Windows.
 - **2026-12-30** — [Correções do Parecer do Professor e Verificação por Camadas] (1) Sincronizado `main` com `upstream/main` (`cfec871`) via fast-forward; (2) Refatorado e reexecutado `src/models/regressao.ipynb` com separação explícita entre análise dos ciclos sazonais (no treino) e ajuste preditivo, inclusão da **Referência Sazonal Explícita** (`media_12m x fator UF`, MAE holdout 1.554,2) na CV e no holdout, correção de escala via **Ridge Proporcional + Ref. Sazonal** (escolhida na CV com MAE 1.368,3; no holdout MAE 1.215,4, RMSE 2.442,9, R² 0,9975, MAPE 3,88%, superando a Ref. Sazonal em 25/27 UFs e `lag_12` em 27/27 UFs), cruzamento de erros com o calendário mensal (Jan a Dez), leitura completa das 27 UFs e análise específica dos estados de maior erro relativo/oscilação (RR, AP, AC, RS, RN) e maior erro absoluto (SP, MG, RS, PR, BA), com checagem de sensibilidade até jun/2026; (3) Corrigido vazamento nas funções de backtest de `app/previsao.py` e adicionados `previsao_sazonal`, `avaliacao_holdout_por_uf`, `avaliacao_calendario_mensal` e `resumo_holdout_global`; (4) Atualizado `app/app.py` com a curva da Referência Sazonal Explícita, notas dinâmicas sem valores fixos, gráfico de calendário vs. erro e rankings/tabela das 27 UFs; (5) Criado e aprovado `tests/verificar_camadas.py` cobrindo as 5 camadas de verificação.
 - **2026-12-30** — [Ajuste de Layout na Aba Previsão] Removidos títulos internos sobrepostos às legendas nos gráficos de diagnóstico de `app/app.py`, migrando-os para subtítulos HTML (`.subsecao`), aumentando `margin.t` (`48` a `58px`) e ajustando o eixo X do gráfico de MAPE para evitar corte de rótulos.
+- **2026-12-30** — [Publicação Streamlit Cloud e PR #2] Dashboard publicado em `https://fluxsus.streamlit.app/` e registrado em `README.md`, `docs/contexto.md`, `docs/relatorio_arquivos_projeto.md` e neste guia. Pull Request #2 aberto de `cartecmais:main` para `vinirocha05:main`.
 
 ## 11. Pendências e dúvidas em aberto
 - [ ] Prazo, nome do grupo e aluno responsável.

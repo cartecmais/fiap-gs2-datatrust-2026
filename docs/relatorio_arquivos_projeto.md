@@ -79,15 +79,17 @@ Nos CSVs originais, `-` e campos vazios são convertidos em zero pelo tratamento
 - [`previsao.py`](../app/previsao.py) — carrega os dados por UF e do INMET, evita vazamento no cálculo de normais e fatores sazonais do backtest, treina o Ridge (com clima vs. baseline inercial) e calcula o diagnóstico por UF e por mês no holdout.
 - [`insights.py`](../app/insights.py) — funções analíticas: correlações climáticas dessazonalizadas, perfil climatológico, totais, sazonalidade, crescimento e estatísticas municipais.
 
+**Acesso online:** [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/) (publicado no Streamlit Community Cloud).
+
+O app usa internações hospitalares do SIH cruzadas com dados meteorológicos do INMET como aproximação da pressão sobre o sistema. Bases demográficas do IBGE e dados operacionais em tempo real de UPA/UBS permanecem como evolução futura.
+
 ## 9. Verificação automatizada
 
 **Pasta:** `tests/`.
 
 - [`verificar_camadas.py`](../tests/verificar_camadas.py) — suíte de verificação por camadas que audita integridade e ausência de vazamento nos dados, critérios do notebook executado, execução das abas do Streamlit via `AppTest`, integridade de encoding/sintaxe/higiene pública e prontidão Git.
 
-O app usa internações hospitalares do SIH cruzadas com dados meteorológicos do INMET como aproximação da pressão sobre o sistema. Bases demográficas do IBGE e dados operacionais em tempo real de UPA/UBS permanecem como evolução futura.
-
-## 9. Arquivos gerados automaticamente
+## 10. Arquivos gerados automaticamente
 
 **Pastas:** `app/__pycache__/` e `src/tratamento_dados/__pycache__/`.
 
@@ -109,11 +111,14 @@ Organizadas pelas etapas descritas acima:
 7. `src/eda/` — notebooks exploratórios.
 8. `src/models/` — notebook de modelagem.
 9. `app/` — aplicação e módulos de cálculo.
-10. `app/__pycache__/` e `src/tratamento_dados/__pycache__/` — caches gerados pelo Python.
+10. `tests/` — suíte de verificação automatizada por camadas.
+11. `app/__pycache__/` e `src/tratamento_dados/__pycache__/` — caches gerados pelo Python.
 
 ## Como executar
 
-Na raiz do repositório:
+Versão publicada online: [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/).
+
+Para execução local na raiz do repositório:
 
 ```bash
 venv/bin/python -m streamlit run app/app.py
@@ -126,4 +131,4 @@ venv/bin/python src/tratamento_dados/tratar_internacoes.py
 venv/bin/python src/tratamento_dados/tratar_aih_municipio.py
 ```
 
-Não foi encontrada uma pasta de testes no inventário. Para mudanças na preparação, modelagem ou app, consulte também as convenções e pendências em [`agents.md`](../agents.md).
+Para rodar a verificação automatizada por camadas, execute `venv/bin/python tests/verificar_camadas.py`. Para mudanças na preparação, modelagem ou app, consulte também as convenções e pendências em [`agents.md`](../agents.md).

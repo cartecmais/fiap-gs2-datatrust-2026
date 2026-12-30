@@ -2,6 +2,8 @@
 
 Projeto CitizenTech de análise e previsão de internações hospitalares do SUS, integrando séries históricas do **SIH/DATASUS** com dados meteorológicos das estações do **INMET** em um dashboard interativo em Streamlit.
 
+**Dashboard online:** [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/) (publicado no Streamlit Community Cloud para navegação direta, sem necessidade de instalação local).
+
 > **Escopo atual:** as bases disponíveis registram internações hospitalares por estado e município (SIH/DATASUS) cruzadas com séries climáticas mensais por UF (INMET, 2008 a 2026). Elas funcionam como indicador de pressão assistencial sobre o sistema de saúde. Dados demográficos do IBGE e lotação em tempo real de UPAs/UBSs permanecem como evolução futura.
 
 ## Por onde começar
@@ -86,7 +88,7 @@ py -m venv venv
 
 ## Iniciar o dashboard
 
-Com o ambiente preparado, rode na raiz do repositório:
+Para explorar a plataforma imediatamente pelo navegador, acesse a versão publicada em [FluxSUS · Previsão de internações · Streamlit](https://fluxsus.streamlit.app/). Caso prefira executar localmente com o ambiente preparado, rode na raiz do repositório:
 
 ```bash
 venv/bin/python -m streamlit run app/app.py
